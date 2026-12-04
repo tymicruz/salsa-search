@@ -15,6 +15,8 @@ export interface Place {
   types: string[]; // Google's place types, e.g. ["dance_school", "school"]
   primaryType: string;
   website: string; // Google's websiteURI ('' if none); used to check the place for salsa evidence
+  rating?: number; // Google's star rating, e.g. 4.6 (shown only, never stored or sent to the AI)
+  ratingCount?: number; // how many Google reviews
   lookupFor?: number; // set when found by looking up a SalsaVida venue: that event's ID (the backend checks the match)
 }
 
@@ -49,6 +51,8 @@ export interface Venue {
   googleMapsUri: string;
   website: string; // the first Google place's website ('' if none)
   primaryType: string; // the first Google place's main type, e.g. "dance_school" ('' if none)
+  rating?: number; // the first Google place's star rating and review count (none for SalsaVida-only venues)
+  ratingCount?: number;
   schedule: SalsaEvent[]; // copied from SalsaVida, never written by the AI
   evidence: { quote: string; source: string }[]; // short quotes the AI based its answer on
   check?: EvidenceCheck; // the backend's check of its website / Instagram; missing = not checked yet

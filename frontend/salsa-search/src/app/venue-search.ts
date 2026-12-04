@@ -18,10 +18,11 @@ const PLACE_FIELDS = [
   'types',
   'primaryType',
 ];
-// The main search also asks for the website, so the backend can check each place for salsa evidence.
-// websiteURI is an "Enterprise" field: it bills the whole request as Text Search Enterprise
-// (1,000 free requests a month, then $35 per 1,000). The SalsaVida lookups below stay on Pro.
-const SEARCH_FIELDS = [...PLACE_FIELDS, 'websiteURI'];
+// The main search also asks for the website, so the backend can check each place for salsa evidence, and the
+// rating + review count for the list. These are "Enterprise" fields: they bill the whole request as Text Search
+// Enterprise (1,000 free requests a month, then $35 per 1,000), the same price for one or all three.
+// The SalsaVida lookups below stay on Pro (no website or rating).
+const SEARCH_FIELDS = [...PLACE_FIELDS, 'websiteURI', 'rating', 'userRatingCount'];
 // Google finds the schools and classes; socials come from SalsaVida (a bar search mostly found bars, not socials).
 const QUERIES = ['salsa classes', 'salsa dance school'];
 
@@ -150,6 +151,8 @@ function toPlace(place: google.maps.places.Place): Place {
     types: place.types ?? [],
     primaryType: place.primaryType ?? '',
     website: place.websiteURI ?? '', // only the main search asks for it; lookups leave it ''
+    rating: place.rating ?? undefined, // only the main search asks for these two
+    ratingCount: place.userRatingCount ?? undefined,
   };
 }
 
@@ -328,6 +331,8 @@ function newVenue(id: string, name: string, place?: Place): Venue {
     googleMapsUri: place?.googleMapsUri ?? '',
     website: place?.website ?? '',
     primaryType: place?.primaryType ?? '',
+    rating: place?.rating,
+    ratingCount: place?.ratingCount,
     schedule: [],
     evidence: [],
   };

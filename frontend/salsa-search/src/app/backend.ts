@@ -11,19 +11,21 @@ const BACKEND_URL = 'http://localhost:3000';
 export async function synthesizeVenues(area: string, places: Place[], events: SalsaEvent[]): Promise<Venue[]> {
   const body = {
     area,
-    places,
+    places: places.map(({ rating, ratingCount, ...place }) => place), // ratings are for display only, never sent
     events: events.map(({ eventId, ...rest }) => ({ id: eventId, ...rest })), // the backend calls it "id"
   };
   const { venues, notSalsaVenues = [] } = await post('/synthesize', body);
 
   // The backend's schedule items have no "venue" field; ours do, so fill it with the venue's name.
-  // The website and main type come from the venue's first Google place (the backend doesn't return them).
+  // The website, main type and rating come from the venue's first Google place (the backend doesn't return them).
   const toVenue = (v: Venue, doubted: boolean): Venue => ({
     ...v,
     hosts: v.hosts ?? [],
     googleMapsUri: v.googleMapsUri ?? '',
     website: places.find((p) => p.id === v.placeIds[0])?.website ?? '',
     primaryType: places.find((p) => p.id === v.placeIds[0])?.primaryType ?? '',
+    rating: places.find((p) => p.id === v.placeIds[0])?.rating,
+    ratingCount: places.find((p) => p.id === v.placeIds[0])?.ratingCount,
     evidence: v.evidence ?? [],
     schedule: v.schedule.map((item) => ({ ...item, venue: v.name })),
     offers: [...new Set([...v.offers, ...offersFromSchedule(v.schedule)])], // SalsaVida's own kinds always count

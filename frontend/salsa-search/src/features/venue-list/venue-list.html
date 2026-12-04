@@ -54,6 +54,10 @@
       <span class="size-3 shrink-0 rounded-full" [style.background]="style(venue).color"></span>
       <span class="font-medium text-[#202124]">{{ venue.name }}</span>
     </div>
+    <!-- Google's rating, like Google Maps shows it: 4.6 ★ (123). -->
+    @if (venue.rating) {
+      <p class="text-xs text-gray-700">{{ venue.rating }} <span class="text-[#fbbc04]">★</span> <span class="text-gray-500">({{ venue.ratingCount }})</span></p>
+    }
     @if (venue.hosts.length) {
       <p class="text-xs text-gray-700">{{ venue.hosts.join(' · ') }}</p>
     }
