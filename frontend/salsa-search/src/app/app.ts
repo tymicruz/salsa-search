@@ -20,6 +20,22 @@ import {
 } from './venue';
 import { fetchSalsaVidaEvents, lookUpSalsaVidaVenues, pinAtAddress, rawToVenues, searchPlaces } from './venue-search';
 
+// City centers to start the map on, from public knowledge (not from Google).
+const START_CITIES: google.maps.LatLngLiteral[] = [
+  { lat: 3.45, lng: -76.53 }, // Cali
+  { lat: 6.25, lng: -75.57 }, // Medellín
+  { lat: 23.13, lng: -82.38 }, // Havana
+  { lat: 18.47, lng: -66.11 }, // San Juan, Puerto Rico
+  { lat: 18.49, lng: -69.93 }, // Santo Domingo
+  { lat: 8.98, lng: -79.52 }, // Panama City
+  { lat: 19.43, lng: -99.13 }, // Mexico City
+  { lat: -12.05, lng: -77.04 }, // Lima
+  { lat: 40.71, lng: -74.01 }, // New York
+  { lat: 25.77, lng: -80.19 }, // Miami
+  { lat: 34.05, lng: -118.24 }, // Los Angeles
+  { lat: 40.42, lng: -3.7 }, // Madrid
+];
+
 @Component({
   imports: [GoogleMap, MapAdvancedMarker, DiceButton, MapLegend, VenueList, WeekStrip],
   selector: 'app-root',
@@ -27,8 +43,8 @@ import { fetchSalsaVidaEvents, lookUpSalsaVidaVenues, pinAtAddress, rawToVenues,
 })
 export class App {
   // Signals hold state; the template updates whenever they change.
-  // Starts on Medellín (has SalsaVida listings to test with).
-  protected center = signal<google.maps.LatLngLiteral>({ lat: 6.23, lng: -75.58 });
+  // Starts on a random big salsa city (only moves the map; nothing is searched until the user asks).
+  protected center = signal(START_CITIES[Math.floor(Math.random() * START_CITIES.length)]);
   protected zoom = signal(13);
   protected message = signal('');
   protected suggestions = signal<google.maps.places.PlacePrediction[]>([]);
